@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { SectionHeading } from '../components/ui/SectionHeading';
-import { SocialIcon } from '../components/ui/SocialIcon';
 import career from '../data/career-public.json';
 import { careerMeta, careerPath } from '../data/careerMeta';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -14,6 +13,23 @@ import './career-hub.css';
 const careerWhatsApp = createWhatsAppUrl(
   'Olá, Renata! Conheci sua página Carreira e gostaria de conversar sobre uma oportunidade profissional.',
 );
+
+const skillBrands = {
+  'Sistemas de gestão no Notion': 'notion',
+  'React e JavaScript': 'react',
+};
+
+function CareerBrand({ name }) {
+  return (
+    <img
+      className={`career-hub__brand career-hub__brand--${name}`}
+      src={`/assets/career/${name}.svg`}
+      width="16"
+      height="16"
+      alt=""
+    />
+  );
+}
 
 export default function CareerPage({ profile }) {
   const heading = useRef(null);
@@ -95,8 +111,8 @@ export default function CareerPage({ profile }) {
                 Explorar perspectivas
               </a>
             )}
-            <ButtonLink to={career.linkedin} secondary>
-              <SocialIcon name="linkedin" /> LinkedIn
+            <ButtonLink to={career.linkedin} secondary className="career-hub__linkedin">
+              <CareerBrand name="linkedin" /> LinkedIn
             </ButtonLink>
           </div>
         </div>
@@ -149,9 +165,7 @@ function CareerDetails({ profile }) {
         <ul className="career-hub__skills">
           {skills.map((skill) => (
             <li key={skill}>
-              {skill.includes('Notion') && (
-                <img src="/assets/notion-platform.ico" width="16" height="16" alt="" />
-              )}
+              {skillBrands[skill] && <CareerBrand name={skillBrands[skill]} />}
               {skill}
             </li>
           ))}
@@ -165,7 +179,7 @@ function CareerDetails({ profile }) {
             const entry = career.experience[id];
             return (
               <article key={id}>
-                <h3>{entry.title}</h3>
+                <h3>{entry.webTitle ?? entry.title}</h3>
                 <ul>
                   {highlights.map((highlight) => (
                     <li key={highlight}>{entry.highlights[highlight]}</li>
@@ -186,21 +200,17 @@ function CareerDetails({ profile }) {
               return (
                 <article key={id}>
                   <p className="eyebrow">{project.category}</p>
-                  <h3>
-                    {project.title}
-                    {id === 'ted-tec' && (
-                      <span className="career-hub__case-logo">
-                        <img
-                          src="/assets/tedtec/identity-signature.jpg"
-                          width="48"
-                          height="28"
-                          loading="lazy"
-                          alt=""
-                        />
-                      </span>
-                    )}
-                  </h3>
+                  <h3>{project.title}</h3>
                   <p>{project.summary}</p>
+                  {project.tools && (
+                    <ul className="career-hub__case-tools">
+                      {project.tools.map(({ brand, label }) => (
+                        <li key={brand}>
+                          <CareerBrand name={brand} /> {label}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {project.url && (
                     <Link to={project.url}>
                       Ver case {project.title} <span aria-hidden="true">↗</span>
@@ -228,10 +238,10 @@ function CareerDetails({ profile }) {
           <p>{career.location}</p>
           <div className="button-group">
             <ButtonLink to={career.linkedin}>
-              <SocialIcon name="linkedin" /> Conversar pelo LinkedIn
+              <CareerBrand name="linkedin" /> Conversar pelo LinkedIn
             </ButtonLink>
             <ButtonLink to={careerWhatsApp} secondary>
-              <SocialIcon name="whatsapp" /> Conversar pelo WhatsApp
+              <CareerBrand name="whatsapp" /> Conversar pelo WhatsApp
             </ButtonLink>
           </div>
         </div>

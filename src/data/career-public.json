@@ -36,6 +36,7 @@
     },
     "vij": {
       "title": "Recepcionista · Atuação em Design e Comunicação Institucional (SECOM/VIJ-DF)",
+      "webTitle": "Atuação em Design e Comunicação Institucional (SECOM/VIJ-DF)",
       "highlights": {
         "comunicacao": "Criação de materiais e campanhas institucionais, com adaptação de conteúdos para diferentes públicos.",
         "organizacao": "Organização de demandas internas e apoio à padronização visual e à comunicação entre áreas."
@@ -57,7 +58,11 @@
     "site-join": {
       "title": "renatajoin.com",
       "category": "Arquitetura da informação e desenvolvimento web",
-      "summary": "Organização de conteúdo, navegação e componentes em um site React com Vite, pré-renderização e entrega por Cloudflare."
+      "summary": "Organização de conteúdo, navegação e componentes em um site React com Vite, pré-renderização e entrega por Cloudflare.",
+      "tools": [
+        { "brand": "figma", "label": "Figma" },
+        { "brand": "github", "label": "GitHub Actions" }
+      ]
     }
   },
   "profiles": [

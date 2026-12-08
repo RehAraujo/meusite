@@ -315,30 +315,49 @@
   }
 }
 
-.career-hub .button .rj-social-icon {
+.career-hub__brand {
   flex: none;
-  margin-inline-end: 0.45rem;
   inline-size: 1rem;
   block-size: 1rem;
+  object-fit: contain;
+}
+
+.career-hub__brand--linkedin {
+  border-radius: 0.125rem;
+  background: var(--rj-white);
+}
+
+.career-hub .button .career-hub__brand {
+  margin-inline-end: 0.45rem;
+}
+
+.career-hub .career-hub__linkedin,
+.career-hub .career-hub__linkedin:hover {
+  border-color: transparent;
+}
+
+.career-hub__linkedin:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .career-hub__skills li:has(img),
-.career-hub__case-grid h3 {
-  display: flex;
+.career-hub__case-tools li {
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.career-hub__case-logo {
-  display: inline-flex;
-  flex: none;
-  inline-size: 3rem;
-  block-size: 1.75rem;
-  overflow: hidden;
-  border-radius: var(--radius-small);
+.career-hub__case-tools li {
+  color: var(--rj-text-light-soft);
+  font-size: var(--step--1);
 }
 
-.career-hub__case-logo img {
-  object-fit: cover;
-  transform: scale(1.85);
+.career-hub__case-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
