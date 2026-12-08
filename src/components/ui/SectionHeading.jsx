@@ -1,6 +1,9 @@
-export function SectionHeading({ eyebrow, title, children, align = 'split' }) {
+export function SectionHeading({ eyebrow, title, children, align = 'split', reveal = true }) {
   return (
-    <header className={`section-heading section-heading--${align}`} data-reveal>
+    <header
+      className={`section-heading section-heading--${align}`}
+      data-reveal={reveal ? '' : undefined}
+    >
       <div>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>

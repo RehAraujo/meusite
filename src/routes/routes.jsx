@@ -4,13 +4,13 @@ import AboutPage from '../pages/AboutPage';
 import AteliePage from '../pages/AteliePage';
 import BusinessPage from '../pages/BusinessPage';
 import CareerPage from '../pages/CareerPage';
+import career from '../data/career-public.json';
 import ContentPage from '../pages/ContentPage';
 import HomePage from '../pages/HomePage';
 import MediaKitPage from '../pages/MediaKitPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import ProjectsPage from '../pages/ProjectsPage';
 import ProductPage from '../pages/ProductPage';
-import ResumePage from '../pages/ResumePage';
 import ServicesPage from '../pages/ServicesPage';
 import ThoughtsPage from '../pages/ThoughtsPage';
 import TedTecCasePage from '../pages/TedTecCasePage';
@@ -31,8 +31,16 @@ export const routes = createRoutesFromElements(
     {/* Ferramentas virou uma categoria do Shopping JOIN. */}
     <Route path="ferramentas" element={<Navigate to="/shopping/ferramentas-digitais" replace />} />
     <Route path="carreira" element={<CareerPage />} />
-    <Route path="career" element={<CareerPage />} />
-    <Route path="curriculo" element={<ResumePage />} />
+    {career.profiles.map((profile) => (
+      <Route
+        key={profile.id}
+        path={`carreira/${profile.id}`}
+        element={<CareerPage profile={profile} />}
+      />
+    ))}
+    {['career', 'curriculo', 'curriculo.html', 'sobre/curriculo'].map((alias) => (
+      <Route key={alias} path={alias} element={<Navigate to="/carreira/" replace />} />
+    ))}
     <Route path="midia-kit" element={<MediaKitPage />} />
     <Route path="atelie" element={<AteliePage />} />
     <Route path="embaixadora" element={<MediaKitPage />} />

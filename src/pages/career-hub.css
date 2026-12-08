@@ -1,0 +1,139 @@
+.career-hub__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(3rem, 8vw, 7rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.career-hub__hero h1 {
+  max-width: 14ch;
+  margin-block: 0.5rem 0;
+  font-size: clamp(2.5rem, 5.5vw, 5rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.career-hub__hero .eyebrow {
+  margin-block-start: 1rem;
+}
+
+.career-hub__intro {
+  max-width: 55ch;
+}
+
+.career-hub__headline {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.career-hub__perspectives {
+  scroll-margin-top: 7rem;
+  padding-block: 1.75rem 2.5rem;
+  border-block: 1px solid var(--color-border);
+}
+
+.career-hub__perspectives h2 {
+  margin-block-end: 1rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.career-hub__perspectives ul,
+.career-hub__case-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.career-hub__perspectives ul,
+.career-hub__skills {
+  padding: 0;
+  list-style: none;
+}
+
+.career-hub__perspectives a {
+  display: flex;
+  min-height: 3.5rem;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.career-hub__perspectives a:hover,
+.career-hub__perspectives a[aria-current='page'] {
+  border-color: var(--color-pink);
+  color: var(--color-pink);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.career-hub__section,
+.career-hub__contact {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.career-hub__section .section-heading,
+.career-hub__contact .section-heading {
+  margin-block-end: 1.5rem;
+}
+
+.career-hub__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.career-hub__skills li {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.career-hub__experience article {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1rem 2rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.career-hub__experience h3,
+.career-hub__experience ul {
+  margin: 0;
+}
+
+.career-hub__cases,
+.career-hub__contact {
+  background: var(--color-surface);
+}
+
+.career-hub__case-grid article {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-raised);
+}
+
+@media (width <= 56rem) {
+  .career-hub__perspectives ul,
+  .career-hub__case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 38rem) {
+  .career-hub__hero,
+  .career-hub__perspectives ul,
+  .career-hub__case-grid,
+  .career-hub__experience article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

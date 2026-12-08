@@ -120,30 +120,57 @@ describe('rotas essenciais', () => {
     ).toBeInTheDocument();
   });
 
-  it('mantém o currículo fora do menu e oferece o PDF', () => {
-    renderRoute('/curriculo');
-    expect(
-      screen.getByRole('heading', { level: 1, name: /renata gomes araujo/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /baixar pdf/i })).toHaveAttribute(
-      'href',
-      '/documents/renata-gomes-araujo-curriculo.pdf',
-    );
+  it('apresenta a trajetória integrada e os seis perfis profissionais', () => {
+    renderRoute('/carreira/');
+    expect(screen.getByRole('heading', { level: 1, name: 'Renata Araujo' })).toBeInTheDocument();
+    const perspectives = screen.getByRole('navigation', { name: 'Perspectivas profissionais' });
+    expect(within(perspectives).getAllByRole('link')).toHaveLength(6);
     expect(screen.queryByRole('link', { name: /^currículo$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /ver case TED TEC/i })).toHaveAttribute(
+      'href',
+      '/clientes/ted-tec',
+    );
   });
 
-  it('apresenta a narrativa de carreira e o currículo ATS', () => {
-    renderRoute('/carreira');
-    expect(
-      screen.getByRole('heading', { level: 1, name: /analista de soluções digitais/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /conhecimento organizado pelo problema/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /baixar currículo/i })).toHaveAttribute(
+  it.each([
+    ['requisitos', 'Requisitos e Negócios'],
+    ['sistemas', 'Sistemas e Tecnologia'],
+    ['produto', 'Produto Digital'],
+    ['design', 'UX/UI e Product Design'],
+    ['branding', 'Branding, Marketing e Comunicação'],
+    ['gestao', 'Gestão e Processos'],
+  ])('renderiza o perfil %s e seu PDF e metadados', (id, title) => {
+    const path = `/carreira/${id}/`;
+    renderRoute(path);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: title, current: 'page' })).toHaveAttribute(
       'href',
-      '/documents/renata-gomes-araujo-curriculo-ats.pdf',
+      path,
     );
+    expect(screen.getByRole('link', { name: /baixar currículo ATS/i })).toHaveAttribute(
+      'href',
+      `/documents/carreira/renata-araujo-${id}.pdf`,
+    );
+    expect(document.title).toBe(`${title} | Renata Araujo`);
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://renatajoin.com${path}`,
+    );
+  });
+
+  it.each(['/career', '/curriculo', '/curriculo.html', '/sobre/curriculo'])(
+    'encaminha %s para a trajetória integrada',
+    (path) => {
+      renderRoute(path);
+      expect(screen.getByRole('heading', { level: 1, name: 'Renata Araujo' })).toBeInTheDocument();
+    },
+  );
+
+  it('responde com página de erro para uma perspectiva desconhecida', () => {
+    renderRoute('/carreira/inexistente/');
+    expect(
+      screen.getByRole('heading', { level: 1, name: /não foi encontrada/i }),
+    ).toBeInTheDocument();
   });
 
   it('mantém o Ateliê só no menu, fora da Home', () => {

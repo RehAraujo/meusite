@@ -1,0 +1,113 @@
+{
+  "name": "Renata Araujo",
+  "headline": "Análise de Requisitos e Negócios | Produtos Digitais, Product Design e UX/UI | Branding e Comunicação Estratégica | Tecnologia, Processos e Sistemas",
+  "summary": "Conecto necessidades de negócio a soluções digitais. Minha trajetória reúne comunicação institucional, organização de processos comerciais e criação de sites, interfaces e sistemas de gestão.",
+  "location": "Brasília, DF",
+  "linkedin": "https://www.linkedin.com/in/renatajoin/",
+  "skills": [
+    "Levantamento de requisitos",
+    "Arquitetura da informação",
+    "UX/UI",
+    "Comunicação institucional",
+    "Mapeamento de processos",
+    "Sistemas de gestão no Notion"
+  ],
+  "education": [
+    "Análise e Desenvolvimento de Sistemas, Universidade Católica de Brasília — graduação concluída",
+    "Design Gráfico, Centro Universitário UDF — graduação concluída em 2019"
+  ],
+  "experience": {
+    "independente": {
+      "title": "Atuação independente",
+      "highlights": {
+        "escopo": "Levantamento de necessidades com clientes, definição de escopo e organização de prioridades para sites e sistemas de gestão.",
+        "design": "Organização de conteúdo, navegação e interfaces de acordo com o contexto de cada projeto.",
+        "marca": "Desenvolvimento de posicionamento, identidade visual e conteúdo para clientes e projetos autorais.",
+        "sistemas": "Estruturação de sistemas no Notion, com fluxos, documentação e painéis, e implementação de soluções web."
+      }
+    },
+    "potencia": {
+      "title": "Potência Solar · Comunicação, processos e soluções digitais (PJ)",
+      "highlights": {
+        "crm": "Estruturação do CRM no Notion e das etapas do funil comercial a partir das demandas de gestão, operação e vendas.",
+        "documentos": "Organização de documentos de apoio, modelos de contrato, relatórios e demandas comerciais.",
+        "campanhas": "Planejamento de campanhas e produção de roteiros, vídeos e materiais comerciais para comunicar serviços de energia solar."
+      }
+    },
+    "vij": {
+      "title": "Recepcionista · Atuação em Design e Comunicação Institucional (SECOM/VIJ-DF)",
+      "highlights": {
+        "comunicacao": "Criação de materiais e campanhas institucionais, com adaptação de conteúdos para diferentes públicos.",
+        "organizacao": "Organização de demandas internas e apoio à padronização visual e à comunicação entre áreas."
+      }
+    }
+  },
+  "cases": {
+    "ted-tec": {
+      "title": "TED TEC",
+      "category": "Identidade, UX/UI e WordPress",
+      "summary": "A identidade visual orientou a reorganização da experiência digital. O trabalho incluiu interface, componentes em WordPress, movimento e integração de avaliações.",
+      "url": "/clientes/ted-tec"
+    },
+    "potencia-solar": {
+      "title": "Potência Solar",
+      "category": "CRM e processos comerciais",
+      "summary": "As necessidades de gestão, operação e vendas orientaram a construção do CRM no Notion, a organização das etapas do funil e a estrutura dos documentos de apoio comercial."
+    },
+    "site-join": {
+      "title": "renatajoin.com",
+      "category": "Arquitetura da informação e desenvolvimento web",
+      "summary": "Organização de conteúdo, navegação e componentes em um site React com Vite, pré-renderização e entrega por Cloudflare."
+    }
+  },
+  "profiles": [
+    {
+      "id": "requisitos",
+      "title": "Requisitos e Negócios",
+      "summary": "Levanto necessidades, delimito escopo e organizo informações e processos para orientar decisões e implementação.",
+      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Mapeamento de processos", "CRM"],
+      "experience": { "independente": ["escopo", "sistemas"], "potencia": ["crm", "documentos"], "vij": ["organizacao"] },
+      "cases": ["potencia-solar", "ted-tec"]
+    },
+    {
+      "id": "sistemas",
+      "title": "Sistemas e Tecnologia",
+      "summary": "Estruturo sistemas de gestão e implemento soluções web, da organização das informações à entrega.",
+      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress"],
+      "experience": { "independente": ["sistemas", "escopo"], "potencia": ["crm", "documentos"], "vij": ["organizacao"] },
+      "cases": ["ted-tec", "site-join", "potencia-solar"]
+    },
+    {
+      "id": "produto",
+      "title": "Produto Digital",
+      "summary": "Parto das necessidades de clientes e usuários para organizar escopo, prioridades, navegação e entrega de soluções digitais.",
+      "skills": ["Descoberta de necessidades", "Priorização", "Definição de escopo", "Arquitetura da informação", "UX"],
+      "experience": { "independente": ["escopo", "design"], "potencia": ["crm"], "vij": ["organizacao"] },
+      "cases": ["ted-tec", "potencia-solar", "site-join"]
+    },
+    {
+      "id": "design",
+      "title": "UX/UI e Product Design",
+      "summary": "Crio interfaces e organizo conteúdo e navegação, conectando identidade visual e experiência de uso.",
+      "skills": ["UX/UI", "Arquitetura da informação", "Navegação", "Identidade visual", "WordPress"],
+      "experience": { "independente": ["design", "marca"], "vij": ["comunicacao"], "potencia": ["campanhas"] },
+      "cases": ["ted-tec", "site-join"]
+    },
+    {
+      "id": "branding",
+      "title": "Branding, Marketing e Comunicação",
+      "summary": "Atuo com posicionamento, identidade visual e comunicação, da adaptação de informações técnicas à criação de campanhas e materiais.",
+      "skills": ["Posicionamento", "Identidade visual", "Comunicação institucional", "Campanhas", "Roteiros e conteúdo"],
+      "experience": { "independente": ["marca"], "potencia": ["campanhas"], "vij": ["comunicacao", "organizacao"] },
+      "cases": ["ted-tec", "potencia-solar"]
+    },
+    {
+      "id": "gestao",
+      "title": "Gestão e Processos",
+      "summary": "Organizo demandas, informações e fluxos de trabalho para conectar áreas e facilitar o acompanhamento das entregas.",
+      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion"],
+      "experience": { "potencia": ["crm", "documentos"], "independente": ["escopo", "sistemas"], "vij": ["organizacao"] },
+      "cases": ["potencia-solar", "site-join"]
+    }
+  ]
+}
