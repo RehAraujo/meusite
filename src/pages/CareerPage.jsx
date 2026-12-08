@@ -5,6 +5,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import career from '../data/career-public.json';
 import { careerMeta, careerPath } from '../data/careerMeta';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useRjReveal } from '../hooks/useRjReveal';
 import './career-hub.css';
 
 export default function CareerPage({ profile }) {
@@ -16,26 +17,27 @@ export default function CareerPage({ profile }) {
     if (key !== 'default') heading.current?.focus({ preventScroll: true });
   }, [key]);
 
-  const experience =
-    profile?.experience ??
-    Object.fromEntries(
-      Object.entries(career.experience).map(([id, entry]) => [id, Object.keys(entry.highlights)]),
-    );
-  const skills = profile?.skills ?? career.skills;
-  const cases = profile?.cases ?? Object.keys(career.cases);
+  const perspective = profile?.id ?? 'trajetoria';
   const pdf = profile && `/documents/carreira/renata-araujo-${profile.id}.pdf`;
 
   return (
     <article className="career-hub">
       <header className="container career-hub__hero">
-        <div>
-          {profile && <Link to={careerPath()}>← Trajetória profissional</Link>}
+        <div className="career-hub__identity">
+          {profile && (
+            <Link className="career-hub__back" to={careerPath()}>
+              ← Trajetória profissional
+            </Link>
+          )}
           <p className="eyebrow">{profile ? career.name : 'Trajetória profissional'}</p>
           <h1 ref={heading} tabIndex={-1}>
-            {profile?.title ?? career.name}
+            <span key={perspective} className="rj-enter">
+              {profile?.title ?? career.name}
+            </span>
           </h1>
+          <span className="rj-hero__rule" aria-hidden="true" />
         </div>
-        <div className="career-hub__intro">
+        <div key={perspective} className="career-hub__intro rj-enter" style={{ '--rj-d': 1 }}>
           {!profile && (
             <p className="career-hub__headline">{career.headline.split(' | ').join(' · ')}</p>
           )}
@@ -75,7 +77,25 @@ export default function CareerPage({ profile }) {
         </ul>
       </nav>
 
-      <section className="container career-hub__section" aria-label="Competências">
+      <CareerDetails key={perspective} profile={profile} />
+    </article>
+  );
+}
+
+function CareerDetails({ profile }) {
+  const details = useRef(null);
+  useRjReveal(details);
+  const experience =
+    profile?.experience ??
+    Object.fromEntries(
+      Object.entries(career.experience).map(([id, entry]) => [id, Object.keys(entry.highlights)]),
+    );
+  const skills = profile?.skills ?? career.skills;
+  const cases = profile?.cases ?? Object.keys(career.cases);
+
+  return (
+    <div ref={details} className="career-hub__details">
+      <section className="container career-hub__section" aria-label="Competências" data-rj-reveal>
         <SectionHeading title="Competências" align="stack" reveal={false} />
         <ul className="career-hub__skills">
           {skills.map((skill) => (
@@ -84,7 +104,7 @@ export default function CareerPage({ profile }) {
         </ul>
       </section>
 
-      <section className="container career-hub__section" id="experiencia">
+      <section className="container career-hub__section" id="experiencia" data-rj-reveal>
         <SectionHeading title="Experiência profissional" align="stack" reveal={false} />
         <div className="career-hub__experience">
           {Object.entries(experience).map(([id, highlights]) => {
@@ -104,7 +124,7 @@ export default function CareerPage({ profile }) {
       </section>
 
       <section className="career-hub__cases" id="cases">
-        <div className="container career-hub__section">
+        <div className="container career-hub__section" data-rj-reveal>
           <SectionHeading title="Cases profissionais" align="stack" reveal={false} />
           <div className="career-hub__case-grid">
             {cases.map((id) => {
@@ -126,7 +146,7 @@ export default function CareerPage({ profile }) {
         </div>
       </section>
 
-      <section className="container career-hub__section" id="formacao">
+      <section className="container career-hub__section" id="formacao" data-rj-reveal>
         <SectionHeading title="Formação acadêmica" align="stack" reveal={false} />
         <ul>
           {career.education.map((entry) => (
@@ -136,12 +156,12 @@ export default function CareerPage({ profile }) {
       </section>
 
       <section className="career-hub__contact" id="contato-carreira">
-        <div className="container">
+        <div className="container" data-rj-reveal>
           <SectionHeading title="Contato profissional" align="stack" reveal={false} />
           <p>{career.location}</p>
           <ButtonLink to={career.linkedin}>Conversar pelo LinkedIn</ButtonLink>
         </div>
       </section>
-    </article>
+    </div>
   );
 }
