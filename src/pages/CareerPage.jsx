@@ -17,6 +17,8 @@ const careerWhatsApp = createWhatsAppUrl(
 const skillBrands = {
   'Sistemas de gestão no Notion': 'notion',
   'React e JavaScript': 'react',
+  'Figma na direção visual do site': 'figma',
+  'Git, GitHub Actions e Cloudflare': 'github',
 };
 
 function CareerBrand({ name }) {
@@ -156,12 +158,15 @@ function CareerDetails({ profile }) {
       Object.entries(career.experience).map(([id, entry]) => [id, Object.keys(entry.highlights)]),
     );
   const skills = profile?.skills ?? career.skills;
+  const knowledge = profile?.knowledge ?? career.knowledge;
+  const training = profile?.training ?? Object.keys(career.training.courses);
   const cases = profile?.cases ?? Object.keys(career.cases);
 
   return (
     <div ref={details} className="career-hub__details">
       <section className="container career-hub__section" aria-label="Competências" data-rj-reveal>
         <SectionHeading title="Competências" align="stack" reveal={false} />
+        <h3>Aplicação prática</h3>
         <ul className="career-hub__skills">
           {skills.map((skill) => (
             <li key={skill}>
@@ -170,6 +175,16 @@ function CareerDetails({ profile }) {
             </li>
           ))}
         </ul>
+        {Object.entries(knowledge).map(([category, topics]) => (
+          <div key={category}>
+            <h3>{career.knowledgeLabels[category]}</h3>
+            <ul className="career-hub__skills">
+              {topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section className="container career-hub__section" id="experiencia" data-rj-reveal>
@@ -228,6 +243,25 @@ function CareerDetails({ profile }) {
         <ul>
           {career.education.map((entry) => (
             <li key={entry}>{entry}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container career-hub__section" id="formacao-complementar" data-rj-reveal>
+        <SectionHeading
+          title="Formação complementar e certificações"
+          align="stack"
+          reveal={false}
+        />
+        <p>
+          <img src="/assets/career/alura.svg" width="53" height="16" alt="" />{' '}
+          <a href={career.training.credential} target="_blank" rel="noopener noreferrer">
+            Validar certificado Alura
+          </a>
+        </p>
+        <ul>
+          {training.map((course) => (
+            <li key={course}>{career.training.courses[course]}</li>
           ))}
         </ul>
       </section>

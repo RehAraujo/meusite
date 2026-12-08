@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape, quoteattr
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -21,9 +21,9 @@ def build(profile, career, destination):
     for kind, font, size, leading, gap in [
         ("name", "Career Bold", 21, 25, 4),
         ("role", "Career Bold", 14, 18, 6),
-        ("section", "Career Bold", 12, 15, 5),
-        ("job", "Career Bold", 10, 14, 3),
-        ("body", "Career Regular", 10, 14, 5),
+        ("section", "Career Bold", 12, 14, 4),
+        ("job", "Career Bold", 10, 13, 2),
+        ("body", "Career Regular", 10, 12.5, 3),
     ]:
         styles[kind] = ParagraphStyle(
             kind,
@@ -43,13 +43,15 @@ def build(profile, career, destination):
 
     add(career["name"], "name")
     add(profile["title"], "role")
-    add(career["location"])
-    add(f'https://renatajoin.com/carreira/{profile["id"]}/')
+    add(f'{career["location"]} | https://renatajoin.com/carreira/{profile["id"]}/')
     add(career["linkedin"])
     add("Resumo profissional", "section")
     add(profile["summary"])
-    add("Competências", "section")
+    add("Competências aplicadas", "section")
     add(", ".join(profile["skills"]))
+    for category, topics in profile["knowledge"].items():
+        add(career["knowledgeLabels"][category], "job")
+        add("; ".join(topics))
     add("Experiência profissional", "section")
     for key, highlights in profile["experience"].items():
         entry = career["experience"][key]
@@ -64,6 +66,15 @@ def build(profile, career, destination):
     add("Formação acadêmica", "section")
     for entry in career["education"]:
         add(entry)
+
+    add("Formação complementar e certificações", "section")
+    for course in profile["training"]:
+        add(career["training"]["courses"][course])
+    credential = quoteattr(career["training"]["credential"])
+    issuer = escape(career["training"]["issuer"])
+    story.append(
+        Paragraph(f'<link href={credential}>Validar certificado {issuer}</link>', styles["body"])
+    )
 
     document = SimpleDocTemplate(
         str(destination),

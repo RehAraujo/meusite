@@ -167,6 +167,23 @@ describe('rotas essenciais', () => {
     expect(link.searchParams.get('text')).toContain('oportunidade profissional');
   });
 
+  it('distingue conhecimentos de gestão estudados e oferece a validação da formação complementar', () => {
+    renderRoute('/carreira/gestao/');
+    expect(screen.getByRole('heading', { name: 'Aplicação prática' })).toBeInTheDocument();
+    const fundamentals = screen.getByRole('heading', {
+      name: 'Fundamentos e metodologias estudadas',
+    });
+    expect(
+      within(fundamentals.parentElement).getByText('Scrum, Kanban e metodologias ágeis'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Formação complementar e certificações' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Validar certificado Alura' }).href).toMatch(
+      /^https:\/\/cursos\.alura\.com\.br\/.+fullCertificate\//,
+    );
+  });
+
   it.each([
     ['requisitos', 'Requisitos e Negócios'],
     ['sistemas', 'Sistemas e Tecnologia'],

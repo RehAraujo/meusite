@@ -4,18 +4,8 @@
   "summary": "Conecto necessidades de negócio a soluções digitais. Minha trajetória reúne comunicação institucional, organização de processos comerciais e criação de sites, interfaces e sistemas de gestão.",
   "location": "Brasília, DF",
   "linkedin": "https://www.linkedin.com/in/renatajoin/",
-  "skills": [
-    "Levantamento de requisitos",
-    "Arquitetura da informação",
-    "UX/UI",
-    "Comunicação institucional",
-    "Mapeamento de processos",
-    "Sistemas de gestão no Notion"
-  ],
-  "education": [
-    "Análise e Desenvolvimento de Sistemas, Universidade Católica de Brasília — graduação concluída",
-    "Design Gráfico, Centro Universitário UDF — graduação concluída em 2019"
-  ],
+  "skills": ["Levantamento de requisitos", "Arquitetura da informação", "UX/UI", "Comunicação institucional", "Mapeamento de processos", "Sistemas de gestão no Notion"],
+  "education": ["Análise e Desenvolvimento de Sistemas, Universidade Católica de Brasília", "Design Gráfico, Centro Universitário UDF — graduação concluída em 2019"],
   "experience": {
     "independente": {
       "title": "Atuação independente",
@@ -60,8 +50,14 @@
       "category": "Arquitetura da informação e desenvolvimento web",
       "summary": "Organização de conteúdo, navegação e componentes em um site React com Vite, pré-renderização e entrega por Cloudflare.",
       "tools": [
-        { "brand": "figma", "label": "Figma" },
-        { "brand": "github", "label": "GitHub Actions" }
+        {
+          "brand": "figma",
+          "label": "Figma"
+        },
+        {
+          "brand": "github",
+          "label": "GitHub Actions"
+        }
       ]
     }
   },
@@ -70,49 +66,125 @@
       "id": "requisitos",
       "title": "Requisitos e Negócios",
       "summary": "Levanto necessidades, delimito escopo e organizo informações e processos para orientar decisões e implementação.",
-      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Mapeamento de processos", "CRM"],
-      "experience": { "independente": ["escopo", "sistemas"], "potencia": ["crm", "documentos"], "vij": ["organizacao"] },
-      "cases": ["potencia-solar", "ted-tec"]
+      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Mapeamento de processos", "CRM", "Análise de negócios", "Planejamento e diagnóstico de necessidades"],
+      "experience": {
+        "independente": ["escopo", "sistemas"],
+        "potencia": ["crm", "documentos"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["potencia-solar", "ted-tec"],
+      "knowledge": {
+        "fundamentals": ["Requisitos funcionais e não funcionais", "Regras de negócio e BRD", "Histórias de usuário, casos de uso e critérios de aceitação", "Scrum e Kanban"]
+      },
+      "training": ["logic"]
     },
     {
       "id": "sistemas",
       "title": "Sistemas e Tecnologia",
       "summary": "Estruturo sistemas de gestão e implemento soluções web, da organização das informações à entrega.",
-      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress"],
-      "experience": { "independente": ["sistemas", "escopo"], "potencia": ["crm", "documentos"], "vij": ["organizacao"] },
-      "cases": ["ted-tec", "site-join", "potencia-solar"]
+      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress", "Integrações web", "Git, GitHub Actions e Cloudflare", "Modelagem de informações no Notion"],
+      "experience": {
+        "independente": ["sistemas", "escopo"],
+        "potencia": ["crm", "documentos"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["ted-tec", "site-join", "potencia-solar"],
+      "knowledge": {
+        "fundamentals": ["Análise de sistemas", "Bases de dados", "Segurança da informação"],
+        "inDevelopment": ["SQL"]
+      },
+      "training": ["html", "javascript", "logic", "backend", "python", "wordpress"]
     },
     {
       "id": "produto",
       "title": "Produto Digital",
       "summary": "Parto das necessidades de clientes e usuários para organizar escopo, prioridades, navegação e entrega de soluções digitais.",
-      "skills": ["Descoberta de necessidades", "Priorização", "Definição de escopo", "Arquitetura da informação", "UX"],
-      "experience": { "independente": ["escopo", "design"], "potencia": ["crm"], "vij": ["organizacao"] },
-      "cases": ["ted-tec", "potencia-solar", "site-join"]
+      "skills": ["Descoberta de necessidades", "Priorização", "Definição de escopo", "Arquitetura da informação", "UX", "Planejamento e acompanhamento de entregas", "Design instrucional em projeto de extensão"],
+      "experience": {
+        "independente": ["escopo", "design"],
+        "potencia": ["crm"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["ted-tec", "potencia-solar", "site-join"],
+      "knowledge": {
+        "academic": ["Metodologia de projeto em Design"],
+        "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Histórias de usuário e critérios de aceitação"]
+      },
+      "training": ["framer", "logic"]
     },
     {
       "id": "design",
       "title": "UX/UI e Product Design",
       "summary": "Crio interfaces e organizo conteúdo e navegação, conectando identidade visual e experiência de uso.",
-      "skills": ["UX/UI", "Arquitetura da informação", "Navegação", "Identidade visual", "WordPress"],
-      "experience": { "independente": ["design", "marca"], "vij": ["comunicacao"], "potencia": ["campanhas"] },
-      "cases": ["ted-tec", "site-join"]
+      "skills": ["UX/UI", "Arquitetura da informação", "Navegação", "Identidade visual", "WordPress", "Figma na direção visual do site", "Projeto visual de interfaces"],
+      "experience": {
+        "independente": ["design", "marca"],
+        "vij": ["comunicacao"],
+        "potencia": ["campanhas"]
+      },
+      "cases": ["ted-tec", "site-join"],
+      "knowledge": {
+        "academic": ["Design tipográfico e editorial", "Projeto gráfico de identidade visual", "Motion design e computação gráfica"],
+        "fundamentals": ["Prototipação e hierarquia visual", "Ferramentas Adobe e Canva"]
+      },
+      "training": ["framer", "html", "wordpress"]
     },
     {
       "id": "branding",
       "title": "Branding, Marketing e Comunicação",
       "summary": "Atuo com posicionamento, identidade visual e comunicação, da adaptação de informações técnicas à criação de campanhas e materiais.",
-      "skills": ["Posicionamento", "Identidade visual", "Comunicação institucional", "Campanhas", "Roteiros e conteúdo"],
-      "experience": { "independente": ["marca"], "potencia": ["campanhas"], "vij": ["comunicacao", "organizacao"] },
-      "cases": ["ted-tec", "potencia-solar"]
+      "skills": ["Posicionamento", "Identidade visual", "Comunicação institucional", "Campanhas", "Roteiros e conteúdo", "Direção de arte", "Materiais comerciais e adaptação de linguagem"],
+      "experience": {
+        "independente": ["marca"],
+        "potencia": ["campanhas"],
+        "vij": ["comunicacao", "organizacao"]
+      },
+      "cases": ["ted-tec", "potencia-solar"],
+      "knowledge": {
+        "academic": ["Gestão de marketing em Design", "Ética e legislação em comunicação", "Design editorial e identidade visual"],
+        "fundamentals": ["Ferramentas Adobe e Canva", "Copywriting e planejamento de conteúdo"]
+      },
+      "training": ["marketing", "framer"]
     },
     {
       "id": "gestao",
       "title": "Gestão e Processos",
       "summary": "Organizo demandas, informações e fluxos de trabalho para conectar áreas e facilitar o acompanhamento das entregas.",
-      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion"],
-      "experience": { "potencia": ["crm", "documentos"], "independente": ["escopo", "sistemas"], "vij": ["organizacao"] },
-      "cases": ["potencia-solar", "site-join"]
+      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion", "Planejamento e acompanhamento de entregas", "Priorização de demandas", "Documentação de fluxos e dashboards"],
+      "experience": {
+        "potencia": ["crm", "documentos"],
+        "independente": ["escopo", "sistemas"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["potencia-solar", "site-join"],
+      "knowledge": {
+        "fundamentals": ["Gestão de projetos e fundamentos de PMBOK", "Scrum, Kanban e metodologias ágeis", "Lean e melhoria contínua", "Indicadores e KPIs", "MS Project, Visio e Excel"]
+      },
+      "training": ["logic"]
     }
-  ]
+  ],
+  "knowledgeLabels": {
+    "academic": "Conhecimentos acadêmicos",
+    "fundamentals": "Fundamentos e metodologias estudadas",
+    "inDevelopment": "Conhecimentos em desenvolvimento"
+  },
+  "knowledge": {
+    "academic": ["Metodologia de projeto em Design", "Design tipográfico e editorial", "Gestão de marketing em Design"],
+    "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Lean e fundamentos de PMBOK", "Requisitos funcionais e não funcionais"],
+    "inDevelopment": ["SQL"]
+  },
+  "training": {
+    "issuer": "Alura",
+    "credential": "https://cursos.alura.com.br/user/reh0303/fullCertificate/4f0e9b3d5acbbd4563f12aee1c82c0bc",
+    "courses": {
+      "html": "HTML e CSS: do zero ao layout responsivo (54 h) — inclui SEO e acessibilidade",
+      "javascript": "JavaScript: lógica, DOM, eventos e requisições (38 h)",
+      "logic": "Pensamento computacional e lógica de programação: funções e listas (14 h)",
+      "backend": "Java Servlets (26 h), aplicações serverless com Node.js (10 h) e autenticação em ASP.NET (10 h)",
+      "python": "Python: IA aplicada e Amazon Bedrock (20 h)",
+      "framer": "Framer: criando sites com IA (24 h) — inclui CMS e acessibilidade",
+      "wordpress": "WordPress: passo a passo para criar seu primeiro blog (8 h)",
+      "marketing": "Tráfego pago e campanhas com Facebook Ads (16 h)"
+    }
+  }
 }
