@@ -1,23 +1,68 @@
-import { useEffect, useRef } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
 import { ButtonLink } from '../components/ui/ButtonLink';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { SocialIcon } from '../components/ui/SocialIcon';
 import career from '../data/career-public.json';
 import { careerMeta, careerPath } from '../data/careerMeta';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useRjReveal } from '../hooks/useRjReveal';
+import { keepsCareerContext } from '../routes/careerNavigation';
+import { createWhatsAppUrl } from '../utils/whatsapp';
 import './career-hub.css';
+
+const careerWhatsApp = createWhatsAppUrl(
+  'Olá, Renata! Conheci sua página Carreira e gostaria de conversar sobre uma oportunidade profissional.',
+);
 
 export default function CareerPage({ profile }) {
   const heading = useRef(null);
-  const { key } = useLocation();
+  const navigation = useRef(null);
+  const previousLocation = useRef(null);
+  const selectorTop = useRef(null);
+  const location = useLocation();
+  const navigationType = useNavigationType();
   useDocumentMeta(careerMeta(career, profile));
 
-  useEffect(() => {
-    if (key !== 'default') heading.current?.focus({ preventScroll: true });
-  }, [key]);
+  useLayoutEffect(() => {
+    const previous = previousLocation.current;
+    previousLocation.current = location;
+    const top = selectorTop.current;
+    selectorTop.current = null;
 
-  const perspective = profile?.id ?? 'trajetoria';
+    if (!keepsCareerContext(previous, location, navigationType)) {
+      if (location.key !== 'default' && navigationType !== 'POP') {
+        heading.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    // Compensa a altura diferente do cabeçalho sem mover o seletor durante a troca.
+    if (top !== null && navigationType !== 'POP') {
+      const delta = navigation.current.getBoundingClientRect().top - top;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    }
+
+    // O navegador restaura a posição de cada entrada ao voltar ou avançar.
+    const active = navigation.current.querySelector('[aria-current="page"]');
+    if (active) {
+      const { top: activeTop, bottom } = active.getBoundingClientRect();
+      if (activeTop >= 0 && bottom <= window.innerHeight) active.focus({ preventScroll: true });
+    }
+  }, [location, navigationType]);
+
+  function rememberSelectorPosition(event) {
+    if (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.shiftKey
+    ) {
+      selectorTop.current = navigation.current.getBoundingClientRect().top;
+    }
+  }
+
   const pdf = profile && `/documents/carreira/renata-araujo-${profile.id}.pdf`;
 
   return (
@@ -31,13 +76,11 @@ export default function CareerPage({ profile }) {
           )}
           <p className="eyebrow">{profile ? career.name : 'Trajetória profissional'}</p>
           <h1 ref={heading} tabIndex={-1}>
-            <span key={perspective} className="rj-enter">
-              {profile?.title ?? career.name}
-            </span>
+            <span className="rj-enter">{profile?.title ?? career.name}</span>
           </h1>
           <span className="rj-hero__rule" aria-hidden="true" />
         </div>
-        <div key={perspective} className="career-hub__intro rj-enter" style={{ '--rj-d': 1 }}>
+        <div className="career-hub__intro rj-enter" style={{ '--rj-d': 1 }}>
           {!profile && (
             <p className="career-hub__headline">{career.headline.split(' | ').join(' · ')}</p>
           )}
@@ -53,13 +96,14 @@ export default function CareerPage({ profile }) {
               </a>
             )}
             <ButtonLink to={career.linkedin} secondary>
-              LinkedIn
+              <SocialIcon name="linkedin" /> LinkedIn
             </ButtonLink>
           </div>
         </div>
       </header>
 
       <nav
+        ref={navigation}
         className="container career-hub__perspectives"
         id="perspectivas"
         aria-labelledby="perspectivas-titulo"
@@ -68,7 +112,12 @@ export default function CareerPage({ profile }) {
         <ul>
           {career.profiles.map(({ id, title }) => (
             <li key={id}>
-              <NavLink to={careerPath(id)} end>
+              <NavLink
+                to={careerPath(id)}
+                state={{ careerPerspective: true }}
+                onClick={rememberSelectorPosition}
+                end
+              >
                 {title}
                 <span aria-hidden="true">↗</span>
               </NavLink>
@@ -77,7 +126,7 @@ export default function CareerPage({ profile }) {
         </ul>
       </nav>
 
-      <CareerDetails key={perspective} profile={profile} />
+      <CareerDetails profile={profile} />
     </article>
   );
 }
@@ -99,7 +148,12 @@ function CareerDetails({ profile }) {
         <SectionHeading title="Competências" align="stack" reveal={false} />
         <ul className="career-hub__skills">
           {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
+            <li key={skill}>
+              {skill.includes('Notion') && (
+                <img src="/assets/notion-platform.ico" width="16" height="16" alt="" />
+              )}
+              {skill}
+            </li>
           ))}
         </ul>
       </section>
@@ -132,7 +186,20 @@ function CareerDetails({ profile }) {
               return (
                 <article key={id}>
                   <p className="eyebrow">{project.category}</p>
-                  <h3>{project.title}</h3>
+                  <h3>
+                    {project.title}
+                    {id === 'ted-tec' && (
+                      <span className="career-hub__case-logo">
+                        <img
+                          src="/assets/tedtec/identity-signature.jpg"
+                          width="48"
+                          height="28"
+                          loading="lazy"
+                          alt=""
+                        />
+                      </span>
+                    )}
+                  </h3>
                   <p>{project.summary}</p>
                   {project.url && (
                     <Link to={project.url}>
@@ -159,7 +226,14 @@ function CareerDetails({ profile }) {
         <div className="container" data-rj-reveal>
           <SectionHeading title="Contato profissional" align="stack" reveal={false} />
           <p>{career.location}</p>
-          <ButtonLink to={career.linkedin}>Conversar pelo LinkedIn</ButtonLink>
+          <div className="button-group">
+            <ButtonLink to={career.linkedin}>
+              <SocialIcon name="linkedin" /> Conversar pelo LinkedIn
+            </ButtonLink>
+            <ButtonLink to={careerWhatsApp} secondary>
+              <SocialIcon name="whatsapp" /> Conversar pelo WhatsApp
+            </ButtonLink>
+          </div>
         </div>
       </section>
     </div>

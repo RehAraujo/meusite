@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
+import { site } from '../src/data/site';
 
 const renderRoute = (route) =>
   render(
@@ -130,6 +131,40 @@ describe('rotas essenciais', () => {
       'href',
       '/clientes/ted-tec',
     );
+  });
+
+  it('preserva o seletor ao trocar de perspectiva e restaura o scroll normal fora da Carreira', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    renderRoute('/carreira/');
+    const navigation = screen.getByRole('navigation', { name: 'Perspectivas profissionais' });
+    scrollTo.mockClear();
+
+    fireEvent.click(within(navigation).getByRole('link', { name: 'UX/UI e Product Design' }));
+    const selected = within(navigation).getByRole('link', {
+      name: 'UX/UI e Product Design',
+      current: 'page',
+    });
+    expect(selected).toHaveFocus();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'UX/UI e Product Design' }),
+    ).toBeInTheDocument();
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('link', { name: /ver case TED TEC/i }));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+  });
+
+  it('oferece contato profissional por LinkedIn e WhatsApp com mensagem preenchida', () => {
+    renderRoute('/carreira/produto/');
+    expect(screen.getByRole('link', { name: 'Conversar pelo LinkedIn' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/renatajoin/',
+    );
+    const whatsapp = screen.getByRole('link', { name: 'Conversar pelo WhatsApp' });
+    const link = new URL(whatsapp.href);
+    expect(link.origin).toBe('https://wa.me');
+    expect(link.pathname).toBe(`/${site.whatsapp}`);
+    expect(link.searchParams.get('text')).toContain('oportunidade profissional');
   });
 
   it.each([
