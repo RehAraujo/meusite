@@ -35,6 +35,11 @@ export const useDocumentMeta = ({ title, description, path = '/', noindex = fals
       property: 'og:image:alt',
       content: socialImageAlt,
     });
+    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
+    upsertMeta('meta[name="twitter:description"]', {
+      name: 'twitter:description',
+      content: description,
+    });
     upsertMeta('meta[name="twitter:image"]', {
       name: 'twitter:image',
       content: socialImage,

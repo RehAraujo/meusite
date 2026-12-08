@@ -1,7 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import App from '../src/App';
+import { site } from '../src/data/site';
 
 const renderRoute = (route) =>
   render(
@@ -120,30 +121,108 @@ describe('rotas essenciais', () => {
     ).toBeInTheDocument();
   });
 
-  it('mantém o currículo fora do menu e oferece o PDF', () => {
-    renderRoute('/curriculo');
-    expect(
-      screen.getByRole('heading', { level: 1, name: /renata gomes araujo/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /baixar pdf/i })).toHaveAttribute(
-      'href',
-      '/documents/renata-gomes-araujo-curriculo.pdf',
-    );
+  it('apresenta a trajetória integrada e os seis perfis profissionais', () => {
+    renderRoute('/carreira/');
+    expect(screen.getByRole('heading', { level: 1, name: 'Renata Araujo' })).toBeInTheDocument();
+    const perspectives = screen.getByRole('navigation', { name: 'Perspectivas profissionais' });
+    expect(within(perspectives).getAllByRole('link')).toHaveLength(6);
     expect(screen.queryByRole('link', { name: /^currículo$/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /ver case TED TEC/i })).toHaveAttribute(
+      'href',
+      '/clientes/ted-tec',
+    );
   });
 
-  it('apresenta a narrativa de carreira e o currículo ATS', () => {
-    renderRoute('/carreira');
+  it('preserva o seletor ao trocar de perspectiva e restaura o scroll normal fora da Carreira', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    renderRoute('/carreira/');
+    const navigation = screen.getByRole('navigation', { name: 'Perspectivas profissionais' });
+    scrollTo.mockClear();
+
+    fireEvent.click(within(navigation).getByRole('link', { name: 'UX/UI e Product Design' }));
+    const selected = within(navigation).getByRole('link', {
+      name: 'UX/UI e Product Design',
+      current: 'page',
+    });
+    expect(selected).toHaveFocus();
     expect(
-      screen.getByRole('heading', { level: 1, name: /analista de soluções digitais/i }),
+      screen.getByRole('heading', { level: 1, name: 'UX/UI e Product Design' }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { name: /conhecimento organizado pelo problema/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /baixar currículo/i })).toHaveAttribute(
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('link', { name: /ver case TED TEC/i }));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+  });
+
+  it('oferece contato profissional por LinkedIn e WhatsApp com mensagem preenchida', () => {
+    renderRoute('/carreira/produto/');
+    expect(screen.getByRole('link', { name: 'Conversar pelo LinkedIn' })).toHaveAttribute(
       'href',
-      '/documents/renata-gomes-araujo-curriculo-ats.pdf',
+      'https://www.linkedin.com/in/renatajoin/',
     );
+    const whatsapp = screen.getByRole('link', { name: 'Conversar pelo WhatsApp' });
+    const link = new URL(whatsapp.href);
+    expect(link.origin).toBe('https://wa.me');
+    expect(link.pathname).toBe(`/${site.whatsapp}`);
+    expect(link.searchParams.get('text')).toContain('oportunidade profissional');
+  });
+
+  it('distingue conhecimentos de gestão estudados e oferece a validação da formação complementar', () => {
+    renderRoute('/carreira/gestao/');
+    expect(screen.getByRole('heading', { name: 'Aplicação prática' })).toBeInTheDocument();
+    const fundamentals = screen.getByRole('heading', {
+      name: 'Fundamentos e metodologias estudadas',
+    });
+    expect(
+      within(fundamentals.parentElement).getByText('Scrum, Kanban e metodologias ágeis'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Formação complementar e certificações' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Validar certificado Alura' }).href).toMatch(
+      /^https:\/\/cursos\.alura\.com\.br\/.+fullCertificate\//,
+    );
+  });
+
+  it.each([
+    ['requisitos', 'Requisitos e Negócios'],
+    ['sistemas', 'Sistemas e Tecnologia'],
+    ['produto', 'Produto Digital'],
+    ['design', 'UX/UI e Product Design'],
+    ['branding', 'Branding, Marketing e Comunicação'],
+    ['gestao', 'Gestão e Processos'],
+  ])('renderiza o perfil %s e seu PDF e metadados', (id, title) => {
+    const path = `/carreira/${id}/`;
+    renderRoute(path);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: title, current: 'page' })).toHaveAttribute(
+      'href',
+      path,
+    );
+    expect(screen.getByRole('link', { name: /baixar currículo ATS/i })).toHaveAttribute(
+      'href',
+      `/documents/carreira/renata-araujo-${id}.pdf`,
+    );
+    expect(document.title).toBe(`${title} | Renata Araujo`);
+    expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://renatajoin.com${path}`,
+    );
+  });
+
+  it.each(['/career', '/curriculo', '/curriculo.html', '/sobre/curriculo'])(
+    'encaminha %s para a trajetória integrada',
+    (path) => {
+      renderRoute(path);
+      expect(screen.getByRole('heading', { level: 1, name: 'Renata Araujo' })).toBeInTheDocument();
+    },
+  );
+
+  it('responde com página de erro para uma perspectiva desconhecida', () => {
+    renderRoute('/carreira/inexistente/');
+    expect(
+      screen.getByRole('heading', { level: 1, name: /não foi encontrada/i }),
+    ).toBeInTheDocument();
   });
 
   it('mantém o Ateliê só no menu, fora da Home', () => {

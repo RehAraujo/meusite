@@ -1,0 +1,223 @@
+{
+  "name": "Renata Araujo",
+  "headline": "Análise de Requisitos e Negócios | Produtos Digitais, Product Design e UX/UI | Branding e Comunicação Estratégica | Tecnologia, Processos e Sistemas",
+  "summary": "Conecto necessidades de negócio a soluções digitais. Minha trajetória reúne comunicação institucional, organização de processos comerciais e criação de sites, interfaces e sistemas de gestão.",
+  "location": "Brasília, DF",
+  "linkedin": "https://www.linkedin.com/in/renatajoin/",
+  "skills": ["Levantamento de requisitos", "Arquitetura da informação", "UX/UI", "Comunicação institucional", "Mapeamento de processos", "Sistemas de gestão no Notion"],
+  "education": [
+    {
+      "course": "Análise e Desenvolvimento de Sistemas",
+      "institution": "Universidade Católica de Brasília",
+      "brand": "ucb"
+    },
+    {
+      "course": "Design Gráfico",
+      "institution": "Centro Universitário UDF",
+      "brand": "udf",
+      "year": 2019
+    }
+  ],
+  "experience": {
+    "independente": {
+      "title": "Atuação independente",
+      "highlights": {
+        "escopo": "Levantamento de necessidades com clientes, definição de escopo e organização de prioridades para sites e sistemas de gestão.",
+        "design": "Organização de conteúdo, navegação e interfaces de acordo com o contexto de cada projeto.",
+        "marca": "Desenvolvimento de posicionamento, identidade visual e conteúdo para clientes e projetos autorais.",
+        "sistemas": "Estruturação de sistemas no Notion, com fluxos, documentação e painéis, e implementação de soluções web."
+      }
+    },
+    "potencia": {
+      "title": "Potência Solar · Comunicação, processos e soluções digitais (PJ)",
+      "highlights": {
+        "crm": "Estruturação do CRM no Notion e das etapas do funil comercial a partir das demandas de gestão, operação e vendas.",
+        "documentos": "Organização de documentos de apoio, modelos de contrato, relatórios e demandas comerciais.",
+        "campanhas": "Planejamento de campanhas e produção de roteiros, vídeos e materiais comerciais para comunicar serviços de energia solar."
+      }
+    },
+    "vij": {
+      "title": "Recepcionista · Atuação em Design e Comunicação Institucional (SECOM/VIJ-DF)",
+      "webTitle": "Atuação em Design e Comunicação Institucional (SECOM/VIJ-DF)",
+      "highlights": {
+        "comunicacao": "Criação de materiais e campanhas institucionais, com adaptação de conteúdos para diferentes públicos.",
+        "organizacao": "Organização de demandas internas e apoio à padronização visual e à comunicação entre áreas."
+      }
+    }
+  },
+  "cases": {
+    "ted-tec": {
+      "title": "TED TEC",
+      "category": "Identidade, UX/UI e WordPress",
+      "summary": "A identidade visual orientou a reorganização da experiência digital. O trabalho incluiu interface, componentes em WordPress, movimento e integração de avaliações.",
+      "url": "/clientes/ted-tec"
+    },
+    "potencia-solar": {
+      "title": "Potência Solar",
+      "category": "CRM e processos comerciais",
+      "summary": "As necessidades de gestão, operação e vendas orientaram a construção do CRM no Notion, a organização das etapas do funil e a estrutura dos documentos de apoio comercial."
+    },
+    "site-join": {
+      "title": "renatajoin.com",
+      "category": "Arquitetura da informação e desenvolvimento web",
+      "summary": "Organização de conteúdo, navegação e componentes em um site React com Vite, pré-renderização e entrega por Cloudflare.",
+      "tools": [
+        {
+          "brand": "figma",
+          "label": "Figma"
+        },
+        {
+          "brand": "github",
+          "label": "GitHub Actions"
+        }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "id": "requisitos",
+      "title": "Requisitos e Negócios",
+      "summary": "Levanto necessidades, delimito escopo e organizo informações e processos para orientar decisões e implementação.",
+      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Mapeamento de processos", "CRM", "Análise de negócios", "Planejamento e diagnóstico de necessidades"],
+      "experience": {
+        "independente": ["escopo", "sistemas"],
+        "potencia": ["crm", "documentos"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["potencia-solar", "ted-tec"],
+      "knowledge": {
+        "fundamentals": ["Requisitos funcionais e não funcionais", "Regras de negócio e BRD", "Histórias de usuário, casos de uso e critérios de aceitação", "Scrum e Kanban"]
+      },
+      "training": ["logic"]
+    },
+    {
+      "id": "sistemas",
+      "title": "Sistemas e Tecnologia",
+      "summary": "Estruturo sistemas de gestão e implemento soluções web, da organização das informações à entrega.",
+      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress", "Integrações web", "Git, GitHub Actions e Cloudflare", "Modelagem de informações no Notion"],
+      "experience": {
+        "independente": ["sistemas", "escopo"],
+        "potencia": ["crm", "documentos"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["ted-tec", "site-join", "potencia-solar"],
+      "knowledge": {
+        "fundamentals": ["Análise de sistemas", "Bases de dados", "Segurança da informação"],
+        "inDevelopment": ["SQL"]
+      },
+      "training": ["html", "javascript", "logic", "backend", "python", "wordpress"]
+    },
+    {
+      "id": "produto",
+      "title": "Produto Digital",
+      "summary": "Parto das necessidades de clientes e usuários para organizar escopo, prioridades, navegação e entrega de soluções digitais.",
+      "skills": ["Descoberta de necessidades", "Priorização", "Definição de escopo", "Arquitetura da informação", "UX", "Planejamento e acompanhamento de entregas", "Design instrucional em projeto de extensão"],
+      "experience": {
+        "independente": ["escopo", "design"],
+        "potencia": ["crm"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["ted-tec", "potencia-solar", "site-join"],
+      "knowledge": {
+        "academic": ["Metodologia de projeto em Design"],
+        "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Histórias de usuário e critérios de aceitação"]
+      },
+      "training": ["framer", "logic"]
+    },
+    {
+      "id": "design",
+      "title": "UX/UI e Product Design",
+      "summary": "Crio interfaces e organizo conteúdo e navegação, conectando identidade visual e experiência de uso.",
+      "skills": ["UX/UI", "Arquitetura da informação", "Navegação", "Identidade visual", "WordPress", "Figma na direção visual do site", "Projeto visual de interfaces"],
+      "experience": {
+        "independente": ["design", "marca"],
+        "vij": ["comunicacao"],
+        "potencia": ["campanhas"]
+      },
+      "cases": ["ted-tec", "site-join"],
+      "knowledge": {
+        "academic": ["Design tipográfico e editorial", "Projeto gráfico de identidade visual", "Motion design e computação gráfica"],
+        "fundamentals": ["Prototipação e hierarquia visual", "Ferramentas Adobe e Canva"]
+      },
+      "training": ["framer", "html", "wordpress"]
+    },
+    {
+      "id": "branding",
+      "title": "Branding, Marketing e Comunicação",
+      "summary": "Atuo com posicionamento, identidade visual e comunicação, da adaptação de informações técnicas à criação de campanhas e materiais.",
+      "skills": ["Posicionamento", "Identidade visual", "Comunicação institucional", "Campanhas", "Roteiros e conteúdo", "Direção de arte", "Materiais comerciais e adaptação de linguagem"],
+      "experience": {
+        "independente": ["marca"],
+        "potencia": ["campanhas"],
+        "vij": ["comunicacao", "organizacao"]
+      },
+      "cases": ["ted-tec", "potencia-solar"],
+      "knowledge": {
+        "academic": ["Gestão de marketing em Design", "Ética e legislação em comunicação", "Design editorial e identidade visual"],
+        "fundamentals": ["Ferramentas Adobe e Canva", "Copywriting e planejamento de conteúdo"]
+      },
+      "training": ["marketing", "framer"]
+    },
+    {
+      "id": "gestao",
+      "title": "Gestão e Processos",
+      "summary": "Organizo demandas, informações e fluxos de trabalho para conectar áreas e facilitar o acompanhamento das entregas.",
+      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion", "Planejamento e acompanhamento de entregas", "Priorização de demandas", "Documentação de fluxos e dashboards"],
+      "experience": {
+        "potencia": ["crm", "documentos"],
+        "independente": ["escopo", "sistemas"],
+        "vij": ["organizacao"]
+      },
+      "cases": ["potencia-solar", "site-join"],
+      "knowledge": {
+        "fundamentals": ["Gestão de projetos e fundamentos de PMBOK", "Scrum, Kanban e metodologias ágeis", "Lean e melhoria contínua", "Indicadores e KPIs", "MS Project, Visio e Excel"]
+      },
+      "training": ["logic"]
+    }
+  ],
+  "knowledgeLabels": {
+    "academic": "Conhecimentos acadêmicos",
+    "fundamentals": "Fundamentos e metodologias estudadas",
+    "inDevelopment": "Conhecimentos em desenvolvimento"
+  },
+  "knowledge": {
+    "academic": ["Metodologia de projeto em Design", "Design tipográfico e editorial", "Gestão de marketing em Design"],
+    "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Lean e fundamentos de PMBOK", "Requisitos funcionais e não funcionais"],
+    "inDevelopment": ["SQL"]
+  },
+  "training": {
+    "issuer": "Alura",
+    "credential": "https://cursos.alura.com.br/user/reh0303/fullCertificate/4f0e9b3d5acbbd4563f12aee1c82c0bc",
+    "courses": {
+      "html": "HTML e CSS: do zero ao layout responsivo (54 h) — inclui SEO e acessibilidade",
+      "javascript": "JavaScript: lógica, DOM, eventos e requisições (38 h)",
+      "logic": "Pensamento computacional e lógica de programação: funções e listas (14 h)",
+      "backend": "Java Servlets (26 h), aplicações serverless com Node.js (10 h) e autenticação em ASP.NET (10 h)",
+      "python": "Python: IA aplicada e Amazon Bedrock (20 h)",
+      "framer": "Framer: criando sites com IA (24 h) — inclui CMS e acessibilidade",
+      "wordpress": "WordPress: passo a passo para criar seu primeiro blog (8 h)",
+      "marketing": "Tráfego pago e campanhas com Facebook Ads (16 h)"
+    }
+  },
+  "formationSupplement": [
+    {
+      "issuer": "Alura",
+      "courses": [
+        {"title": "HTML e CSS: ambiente de desenvolvimento, Flexbox e variáveis CSS (22 h)", "profiles": ["sistemas", "design"]},
+        {"title": "JavaScript e HTML: desenvolva um jogo e pratique lógica de programação (16 h)", "profiles": ["sistemas"]},
+        {"title": "Entendendo a carreira Dev Full Stack do futuro: do zero com IA (2 h)", "profiles": ["sistemas"]}
+      ]
+    },
+    {
+      "issuer": "Escola Virtual · Fundação Bradesco",
+      "validation": "https://www.ev.org.br/validar-certificado",
+      "courses": [
+        {"title": "Projetos de Sistemas de TI (15 h)", "profiles": ["requisitos", "sistemas", "produto", "gestao"]},
+        {"title": "Inteligência Artificial e o Novo Contexto da Cultura Digital (20 h)", "profiles": ["sistemas", "produto", "design", "branding"]},
+        {"title": "AI-900: Fundamentos de IA no Azure (16 h)", "profiles": ["sistemas"]},
+        {"title": "Microsoft Excel 2016 — Avançado (30 h)", "profiles": ["requisitos", "gestao"]},
+        {"title": "Soluções de IA no GitHub (15 h)", "profiles": ["sistemas"]}
+      ]
+    }
+  ]
+}

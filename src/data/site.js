@@ -109,7 +109,7 @@ export const footerGroups = [
       { label: 'Creator', to: '/midia-kit' },
       { label: 'Comunidade', to: '/#comunidade' },
       { label: 'Shopping', to: '/shopping' },
-      { label: 'Carreira', to: '/carreira' },
+      { label: 'Carreira', to: '/carreira/' },
     ],
   },
   {

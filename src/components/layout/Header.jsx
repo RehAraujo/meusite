@@ -67,7 +67,7 @@ export function Header() {
         />
       )}
       <header ref={headerRef} className={`site-header rj-header${scrolled ? ' is-scrolled' : ''}`}>
-        <Link className="rj-logo" to="/" aria-label="Renata Join — página inicial">
+        <Link className="rj-logo" to="/" aria-label="RenataJoin — página inicial">
           Renata<em>Join</em>
         </Link>
         <button

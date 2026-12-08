@@ -1,6 +1,14 @@
 import { readFile, rm, writeFile, mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import career from '../src/data/career-public.json' with { type: 'json' };
+import { careerMeta } from '../src/data/careerMeta.js';
+
+const careerPages = [
+  careerMeta(career),
+  ...career.profiles.map((profile) => careerMeta(career, profile)),
+];
+const careerRoutes = careerPages.map(({ path }) => path);
 
 // Páginas próprias de cada universo do Shopping JOIN (ids em src/data/shopping.js).
 const shoppingCategoryMeta = {
@@ -37,9 +45,7 @@ const routes = [
   '/pensamentos',
   '/shopping',
   ...shoppingCategoryRoutes,
-  '/carreira',
-  '/career',
-  '/curriculo',
+  ...careerRoutes,
   '/midia-kit',
   '/embaixadora',
   '/atelie',
@@ -92,18 +98,9 @@ const metadata = {
       [`${label} | Shopping JOIN`, description],
     ]),
   ),
-  '/curriculo': [
-    'Currículo | Renata Gomes Araujo',
-    'Currículo profissional de Renata Gomes Araujo.',
-  ],
-  '/carreira': [
-    'Carreira | Analista de Soluções Digitais | Renata Gomes Araujo',
-    'Trajetória e projetos de Renata Gomes Araujo em requisitos, processos, produto, tecnologia e experiência do usuário.',
-  ],
-  '/career': [
-    'Carreira | Analista de Soluções Digitais | Renata Gomes Araujo',
-    'Trajetória e projetos de Renata Gomes Araujo em requisitos, processos, produto, tecnologia e experiência do usuário.',
-  ],
+  ...Object.fromEntries(
+    careerPages.map(({ path, title, description }) => [path, [title, description]]),
+  ),
   '/midia-kit': [
     'Parcerias e Mídia Kit | Renata Join',
     'Parcerias, conteúdo, campanhas e colaborações com Renata Join.',
@@ -149,8 +146,7 @@ const escapeAttribute = (value) =>
 
 const createHead = (route) => {
   const [title, description] = metadata[route];
-  const canonicalRoute = route === '/career' || route === '/curriculo' ? '/carreira' : route;
-  const canonical = `https://renatajoin.com${canonicalRoute === '/' ? '/' : canonicalRoute}`;
+  const canonical = `https://renatajoin.com${route}`;
   const noindex = route === '/404' || route === '/atelie';
   return `
     <title>${title}</title>
@@ -186,5 +182,12 @@ for (const route of routes) {
   await mkdir(directory, { recursive: true });
   await writeFile(resolve(directory, 'index.html'), html);
 }
+
+const sitemapPath = resolve('dist/sitemap.xml');
+const sitemap = await readFile(sitemapPath, 'utf8');
+const careerEntries = careerRoutes
+  .map((route) => `  <url><loc>https://renatajoin.com${route}</loc></url>`)
+  .join('\n');
+await writeFile(sitemapPath, sitemap.replace('</urlset>', `${careerEntries}\n</urlset>`));
 
 await rm(resolve('.prerender'), { recursive: true, force: true });

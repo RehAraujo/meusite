@@ -1,243 +1,325 @@
-import resume from '../../data/curriculo.json';
+import { useLayoutEffect, useRef } from 'react';
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
+import { ButtonLink } from '../components/ui/ButtonLink';
+import { SectionHeading } from '../components/ui/SectionHeading';
+import career from '../data/career-public.json';
+import { careerMeta, careerPath } from '../data/careerMeta';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { useReveal } from '../hooks/useReveal';
+import { useRjReveal } from '../hooks/useRjReveal';
+import { keepsCareerContext } from '../routes/careerNavigation';
+import { createWhatsAppUrl } from '../utils/whatsapp';
+import './career-hub.css';
 
-const pdfPath = '/documents/renata-gomes-araujo-curriculo-ats.pdf';
-const roles = ['Analista de Sistemas', 'Analista de Requisitos', 'Analista de Negócios'];
-const technologies = [
-  'React',
-  'JavaScript',
-  'HTML',
-  'CSS',
-  'Git',
-  'GitHub',
-  'GitHub Actions',
-  'Cloudflare',
-  'Notion',
-  'Figma',
-  'Excel',
-  'Visio',
-  'MS Project',
-  'IA Generativa',
-];
+const careerWhatsApp = createWhatsAppUrl(
+  'Olá, Renata! Conheci sua página Carreira e gostaria de conversar sobre uma oportunidade profissional.',
+);
 
-export default function CareerPage() {
-  useReveal();
-  useDocumentMeta({
-    title: 'Carreira | Analista de Sistemas, Requisitos e Negócios | Renata Araujo',
-    description:
-      'Experiência de Renata Araujo em análise de sistemas, requisitos, negócios, processos, produtos digitais e experiência do usuário.',
-    path: '/carreira',
-  });
+const skillBrands = {
+  'Sistemas de gestão no Notion': 'notion',
+  'React e JavaScript': 'react',
+  'Figma na direção visual do site': 'figma',
+  'Git, GitHub Actions e Cloudflare': 'github',
+};
+
+function CareerBrand({ name }) {
+  return (
+    <img
+      className={`career-hub__brand career-hub__brand--${name}`}
+      src={`/assets/career/${name}.svg`}
+      width="16"
+      height="16"
+      alt=""
+    />
+  );
+}
+
+export default function CareerPage({ profile }) {
+  const heading = useRef(null);
+  const navigation = useRef(null);
+  const previousLocation = useRef(null);
+  const selectorTop = useRef(null);
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  useDocumentMeta(careerMeta(career, profile));
+
+  useLayoutEffect(() => {
+    const previous = previousLocation.current;
+    previousLocation.current = location;
+    const top = selectorTop.current;
+    selectorTop.current = null;
+
+    if (!keepsCareerContext(previous, location, navigationType)) {
+      if (location.key !== 'default' && navigationType !== 'POP') {
+        heading.current?.focus({ preventScroll: true });
+      }
+      return;
+    }
+
+    // Compensa a altura diferente do cabeçalho sem mover o seletor durante a troca.
+    if (top !== null && navigationType !== 'POP') {
+      const delta = navigation.current.getBoundingClientRect().top - top;
+      if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+    }
+
+    // O navegador restaura a posição de cada entrada ao voltar ou avançar.
+    const active = navigation.current.querySelector('[aria-current="page"]');
+    if (active) {
+      const { top: activeTop, bottom } = active.getBoundingClientRect();
+      if (activeTop >= 0 && bottom <= window.innerHeight) active.focus({ preventScroll: true });
+    }
+  }, [location, navigationType]);
+
+  function rememberSelectorPosition(event) {
+    if (
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.shiftKey
+    ) {
+      selectorTop.current = navigation.current.getBoundingClientRect().top;
+    }
+  }
+
+  const pdf = profile && `/documents/carreira/renata-araujo-${profile.id}.pdf`;
 
   return (
-    <article className="career career--clear">
-      <header className="career-clear-hero container" id="inicio">
-        <div data-reveal>
-          <p className="eyebrow">Carreira</p>
-          <h1>
-            Analista de soluções digitais com visão <em>integrada.</em>
+    <article className="career-hub">
+      <header className="container career-hub__hero">
+        <div className="career-hub__identity">
+          {profile && (
+            <Link className="career-hub__back" to={careerPath()}>
+              ← Trajetória profissional
+            </Link>
+          )}
+          <p className="eyebrow">{profile ? career.name : 'Trajetória profissional'}</p>
+          <h1 ref={heading} tabIndex={-1}>
+            <span className="rj-enter">{profile?.title ?? career.name}</span>
           </h1>
+          <span className="rj-hero__rule" aria-hidden="true" />
         </div>
-        <div className="career-clear-intro" data-reveal style={{ '--reveal-delay': '100ms' }}>
-          <p className="career-clear-name">Renata Gomes Araujo</p>
-          <ul className="career-role-list" aria-label="Áreas profissionais">
-            {roles.map((role) => (
-              <li key={role}>{role}</li>
-            ))}
-          </ul>
-          <p>
-            Traduzo necessidades entre áreas técnicas e de negócio em requisitos, processos,
-            documentação e soluções digitais claras.
-          </p>
+        <div className="career-hub__intro rj-enter" style={{ '--rj-d': 1 }}>
+          {!profile && (
+            <p className="career-hub__headline">{career.headline.split(' | ').join(' · ')}</p>
+          )}
+          <p>{profile?.summary ?? career.summary}</p>
           <div className="button-group">
-            <a className="button" href={pdfPath} download>
-              Baixar currículo
-            </a>
-            <a className="button button--secondary" href="#experiencia">
-              Ver experiência
-            </a>
+            {pdf ? (
+              <a className="button" href={pdf} download>
+                Baixar currículo ATS (PDF)
+              </a>
+            ) : (
+              <a className="button" href="#perspectivas">
+                Explorar perspectivas
+              </a>
+            )}
+            <ButtonLink to={career.linkedin} secondary className="career-hub__linkedin">
+              <CareerBrand name="linkedin" /> LinkedIn
+            </ButtonLink>
           </div>
         </div>
       </header>
 
-      <nav className="career-clear-index" aria-label="Nesta página">
-        <div className="container">
-          <a href="#resumo">Resumo</a>
-          <a href="#competencias">Competências</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#formacao">Formação</a>
-          <a href="#contato-carreira">Contato</a>
-        </div>
+      <nav
+        ref={navigation}
+        className="container career-hub__perspectives"
+        id="perspectivas"
+        aria-labelledby="perspectivas-titulo"
+      >
+        <h2 id="perspectivas-titulo">Perspectivas profissionais</h2>
+        <ul>
+          {career.profiles.map(({ id, title }) => (
+            <li key={id}>
+              <NavLink
+                to={careerPath(id)}
+                state={{ careerPerspective: true }}
+                onClick={rememberSelectorPosition}
+                end
+              >
+                {title}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
       </nav>
 
-      <section className="career-clear-summary container" id="resumo">
-        <p className="career-clear-kicker" data-reveal>
-          Compreender <span>antes</span> de construir.
-        </p>
-        <div data-reveal style={{ '--reveal-delay': '90ms' }}>
-          <p className="eyebrow">Resumo profissional</p>
-          <p className="career-clear-lead">
-            Profissional graduada em Análise e Desenvolvimento de Sistemas e Design Gráfico, com
-            experiência na integração entre negócio, tecnologia, processos e experiência do usuário.
-          </p>
-          <p>
-            Atua no levantamento e análise de requisitos, documentação funcional, modelagem de
-            processos, implantação de sistemas, arquitetura da informação e organização de soluções
-            digitais. Facilita a comunicação entre áreas técnicas e de negócio, transformando
-            necessidades em estruturas compreensíveis e executáveis.
-          </p>
-        </div>
-      </section>
-
-      <section className="career-clear-section career-clear-skills" id="competencias">
-        <div className="container">
-          <CareerHeading
-            eyebrow="Competências"
-            title="Conhecimento organizado pelo problema que ajuda a resolver."
-          />
-          <div className="career-clear-skill-grid">
-            {resume.competencies.slice(0, 4).map((competency, index) => (
-              <article
-                key={competency.title}
-                data-reveal
-                style={{ '--reveal-delay': `${index * 65}ms` }}
-              >
-                <span>0{index + 1}</span>
-                <h3>{competency.title}</h3>
-                <ul>
-                  {competency.items.slice(0, 5).map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="career-clear-section container" id="experiencia">
-        <CareerHeading
-          eyebrow="Experiência profissional"
-          title="Três contextos. Uma mesma capacidade de organizar complexidade."
-        />
-        <div className="career-clear-timeline">
-          {resume.experience.map((experience, index) => (
-            <article
-              key={experience.role}
-              data-reveal
-              style={{ '--reveal-delay': `${index * 70}ms` }}
-            >
-              <div className="career-clear-meta">
-                <span>{experience.period}</span>
-                {experience.organization && <span>{experience.organization}</span>}
-              </div>
-              <div>
-                <h3>{experience.role}</h3>
-                <p>{experience.summary}</p>
-                <ul>
-                  {experience.highlights.slice(0, 3).map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="career-clear-section career-clear-projects" id="projetos">
-        <div className="container">
-          <CareerHeading eyebrow="Projetos" title="Soluções que conectam estrutura e uso real." />
-          <div className="career-clear-project-grid">
-            {resume.projects.slice(0, 2).map((project, index) => (
-              <article
-                key={project.name}
-                data-reveal
-                style={{ '--reveal-delay': `${index * 80}ms` }}
-              >
-                <span>0{index + 1}</span>
-                <h3>{project.name}</h3>
-                <p>{project.context}</p>
-                <strong>{project.solution}</strong>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="career-clear-section container career-clear-foundation" id="formacao">
-        <div data-reveal>
-          <p className="eyebrow">Formação</p>
-          <h2>Base acadêmica</h2>
-          {resume.education.slice(0, 2).map((item) => (
-            <article key={item.course}>
-              <h3>{item.course}</h3>
-              {item.institution && <p className="career-clear-institution">{item.institution}</p>}
-              <p>
-                {item.status} · {item.year}
-              </p>
-            </article>
-          ))}
-        </div>
-        <div data-reveal style={{ '--reveal-delay': '80ms' }}>
-          <p className="eyebrow">Tecnologias</p>
-          <ul className="career-clear-tags">
-            {technologies.map((technology) => (
-              <li key={technology}>{technology}</li>
-            ))}
-          </ul>
-        </div>
-        <div data-reveal style={{ '--reveal-delay': '160ms' }}>
-          <p className="eyebrow">Idiomas</p>
-          <dl className="career-clear-languages">
-            <div>
-              <dt>Português</dt>
-              <dd>Nativo</dd>
-            </div>
-            <div>
-              <dt>Inglês</dt>
-              <dd>Leitura técnica</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section className="career-clear-contact" id="contato-carreira">
-        <div className="container" data-reveal>
-          <p className="eyebrow">Contato profissional</p>
-          <h2>Projetos melhores começam com entendimento compartilhado.</h2>
-          <p>Brasília - DF · Remoto ou híbrido</p>
-          <div className="button-group">
-            <a
-              className="button"
-              href="https://www.linkedin.com/in/renatajoin/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a
-              className="button button--secondary"
-              href="https://wa.me/5561992191272"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Conversar
-            </a>
-          </div>
-        </div>
-      </section>
+      <CareerDetails profile={profile} />
     </article>
   );
 }
 
-function CareerHeading({ eyebrow, title }) {
+function CareerDetails({ profile }) {
+  const details = useRef(null);
+  useRjReveal(details);
+  const experience =
+    profile?.experience ??
+    Object.fromEntries(
+      Object.entries(career.experience).map(([id, entry]) => [id, Object.keys(entry.highlights)]),
+    );
+  const skills = profile?.skills ?? career.skills;
+  const knowledge = profile?.knowledge ?? career.knowledge;
+  const { training } = career;
+  const trainingGroups = career.formationSupplement.map(({ issuer, validation, courses }) => {
+    const selected = courses
+      .filter(({ profiles }) => !profile || profiles.includes(profile.id))
+      .map(({ title }) => title);
+
+    if (issuer !== training.issuer) return { issuer, validation, courses: selected };
+
+    const baseCourses = profile?.training ?? Object.keys(training.courses);
+    return {
+      issuer,
+      validation: training.credential,
+      logo: '/assets/career/alura.svg',
+      courses: [...baseCourses.map((id) => training.courses[id]), ...selected],
+    };
+  });
+  const cases = profile?.cases ?? Object.keys(career.cases);
+
   return (
-    <header className="career-clear-heading" data-reveal>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-    </header>
+    <div ref={details} className="career-hub__details">
+      <section
+        className="container career-hub__section career-hub__competencies"
+        aria-label="Competências"
+        data-rj-reveal
+      >
+        <SectionHeading title="Competências" align="stack" reveal={false} />
+        <h3>Aplicação prática</h3>
+        <ul className="career-hub__skills">
+          {skills.map((skill) => (
+            <li key={skill}>
+              {skillBrands[skill] && <CareerBrand name={skillBrands[skill]} />}
+              {skill}
+            </li>
+          ))}
+        </ul>
+        {Object.entries(knowledge).map(([category, topics]) => (
+          <div key={category}>
+            <h3>{career.knowledgeLabels[category]}</h3>
+            <ul className="career-hub__skills">
+              {topics.map((topic) => (
+                <li key={topic}>{topic}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section className="container career-hub__section" id="experiencia" data-rj-reveal>
+        <SectionHeading title="Experiência profissional" align="stack" reveal={false} />
+        <div className="career-hub__experience">
+          {Object.entries(experience).map(([id, highlights]) => {
+            const entry = career.experience[id];
+            return (
+              <article key={id}>
+                <h3>{entry.webTitle ?? entry.title}</h3>
+                <ul>
+                  {highlights.map((highlight) => (
+                    <li key={highlight}>{entry.highlights[highlight]}</li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="career-hub__cases" id="cases">
+        <div className="container career-hub__section" data-rj-reveal>
+          <SectionHeading title="Cases profissionais" align="stack" reveal={false} />
+          <div className="career-hub__case-grid">
+            {cases.map((id) => {
+              const project = career.cases[id];
+              return (
+                <article key={id}>
+                  <p className="eyebrow">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                  {project.tools && (
+                    <ul className="career-hub__case-tools">
+                      {project.tools.map(({ brand, label }) => (
+                        <li key={brand}>
+                          <CareerBrand name={brand} /> {label}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {project.url && (
+                    <Link to={project.url}>
+                      Ver case {project.title} <span aria-hidden="true">↗</span>
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="container career-hub__section" id="formacao" data-rj-reveal>
+        <SectionHeading title="Formação acadêmica" align="stack" reveal={false} />
+        <ul className="career-hub__education">
+          {career.education.map(({ course, institution, brand, year }) => (
+            <li key={brand}>
+              <img src={`/assets/career/${brand}.png`} width="88" height="34" alt="" />
+              <div>
+                <h3>{course}</h3>
+                <p className="career-hub__education-institution">{institution}</p>
+                <p className="career-hub__education-date">
+                  {year ? (
+                    <>
+                      Conclusão em <time dateTime={String(year)}>{year}</time>
+                    </>
+                  ) : (
+                    'Ano de conclusão em conferência'
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="career-hub__education-note">Diplomas disponíveis mediante solicitação.</p>
+      </section>
+
+      <section className="container career-hub__section" id="formacao-complementar" data-rj-reveal>
+        <SectionHeading
+          title="Formação complementar e certificações"
+          align="stack"
+          reveal={false}
+        />
+        <div className="career-hub__training">
+          {trainingGroups
+            .filter(({ courses }) => courses.length > 0)
+            .map(({ issuer, validation, logo, courses }) => (
+              <div key={issuer} className="career-hub__training-group">
+                <h3>{logo ? <img src={logo} width="53" height="16" alt={issuer} /> : issuer}</h3>
+                <ul>
+                  {courses.map((course) => (
+                    <li key={course}>{course}</li>
+                  ))}
+                </ul>
+                <a href={validation} target="_blank" rel="noopener noreferrer">
+                  {logo ? 'Validar certificado Alura' : 'Portal de validação da Escola Virtual'}
+                </a>
+              </div>
+            ))}
+        </div>
+      </section>
+
+      <section className="career-hub__contact" id="contato-carreira">
+        <div className="container" data-rj-reveal>
+          <SectionHeading title="Contato profissional" align="stack" reveal={false} />
+          <p>{career.location}</p>
+          <div className="button-group">
+            <ButtonLink to={career.linkedin}>
+              <CareerBrand name="linkedin" /> Conversar pelo LinkedIn
+            </ButtonLink>
+            <ButtonLink to={careerWhatsApp} secondary>
+              <CareerBrand name="whatsapp" /> Conversar pelo WhatsApp
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
