@@ -5,7 +5,19 @@
   "location": "Brasília, DF",
   "linkedin": "https://www.linkedin.com/in/renatajoin/",
   "skills": ["Levantamento de requisitos", "Arquitetura da informação", "UX/UI", "Comunicação institucional", "Mapeamento de processos", "Sistemas de gestão no Notion"],
-  "education": ["Análise e Desenvolvimento de Sistemas, Universidade Católica de Brasília", "Design Gráfico, Centro Universitário UDF — graduação concluída em 2019"],
+  "education": [
+    {
+      "course": "Análise e Desenvolvimento de Sistemas",
+      "institution": "Universidade Católica de Brasília",
+      "brand": "ucb"
+    },
+    {
+      "course": "Design Gráfico",
+      "institution": "Centro Universitário UDF",
+      "brand": "udf",
+      "year": 2019
+    }
+  ],
   "experience": {
     "independente": {
       "title": "Atuação independente",
@@ -186,5 +198,26 @@
       "wordpress": "WordPress: passo a passo para criar seu primeiro blog (8 h)",
       "marketing": "Tráfego pago e campanhas com Facebook Ads (16 h)"
     }
-  }
+  },
+  "formationSupplement": [
+    {
+      "issuer": "Alura",
+      "courses": [
+        {"title": "HTML e CSS: ambiente de desenvolvimento, Flexbox e variáveis CSS (22 h)", "profiles": ["sistemas", "design"]},
+        {"title": "JavaScript e HTML: desenvolva um jogo e pratique lógica de programação (16 h)", "profiles": ["sistemas"]},
+        {"title": "Entendendo a carreira Dev Full Stack do futuro: do zero com IA (2 h)", "profiles": ["sistemas"]}
+      ]
+    },
+    {
+      "issuer": "Escola Virtual · Fundação Bradesco",
+      "validation": "https://www.ev.org.br/validar-certificado",
+      "courses": [
+        {"title": "Projetos de Sistemas de TI (15 h)", "profiles": ["requisitos", "sistemas", "produto", "gestao"]},
+        {"title": "Inteligência Artificial e o Novo Contexto da Cultura Digital (20 h)", "profiles": ["sistemas", "produto", "design", "branding"]},
+        {"title": "AI-900: Fundamentos de IA no Azure (16 h)", "profiles": ["sistemas"]},
+        {"title": "Microsoft Excel 2016 — Avançado (30 h)", "profiles": ["requisitos", "gestao"]},
+        {"title": "Soluções de IA no GitHub (15 h)", "profiles": ["sistemas"]}
+      ]
+    }
+  ]
 }

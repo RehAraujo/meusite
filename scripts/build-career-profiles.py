@@ -65,7 +65,10 @@ def build(profile, career, destination):
         add(project["summary"])
     add("Formação acadêmica", "section")
     for entry in career["education"]:
-        add(entry)
+        line = f'{entry["course"]}, {entry["institution"]}'
+        if "year" in entry:
+            line += f' — graduação concluída em {entry["year"]}'
+        add(line)
 
     add("Formação complementar e certificações", "section")
     for course in profile["training"]:

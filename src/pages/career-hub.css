@@ -347,30 +347,73 @@
   list-style: none;
 }
 
-.career-hub__education {
+.career-hub__education,
+.career-hub__training {
   display: grid;
-  gap: 0.75rem;
+  gap: clamp(1.4rem, 2.8vw, 2.25rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .career-hub__education li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.85rem, 2vw, 1.5rem);
 }
 
 .career-hub__education img {
-  box-sizing: border-box;
-  flex: none;
-  padding: 0.2rem 0.35rem;
-  border-radius: var(--radius-small);
-  background: var(--rj-white);
+  max-inline-size: 100%;
   object-fit: contain;
+  object-position: left center;
+}
+
+.career-hub__education h3,
+.career-hub__training h3 {
+  margin-block: 0 0.35rem;
+}
+
+.career-hub__education-institution,
+.career-hub__education-date {
+  margin: 0;
+}
+
+.career-hub__education-date,
+.career-hub__education-note {
+  color: var(--rj-text-dark-soft);
+  font-size: var(--step--1);
 }
 
 .career-hub__education-note {
-  margin-block-start: 0.85rem;
-  color: var(--rj-text-dark-soft);
+  margin-block: 1.5rem 0;
+}
+
+#formacao-complementar {
+  padding-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+.career-hub__training-group ul {
+  display: grid;
+  gap: 0.45rem;
+  max-inline-size: var(--reading-width);
+  margin: 0.8rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.career-hub__training-group a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--rj-pink-soft);
   font-size: var(--step--1);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.career-hub__training-group a:hover {
+  color: var(--rj-pink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }

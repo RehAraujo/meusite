@@ -21,11 +21,6 @@ const skillBrands = {
   'Git, GitHub Actions e Cloudflare': 'github',
 };
 
-const educationBrands = {
-  'Universidade Católica de Brasília': 'ucb',
-  'Centro Universitário UDF': 'udf',
-};
-
 function CareerBrand({ name }) {
   return (
     <img
@@ -163,7 +158,22 @@ function CareerDetails({ profile }) {
     );
   const skills = profile?.skills ?? career.skills;
   const knowledge = profile?.knowledge ?? career.knowledge;
-  const training = profile?.training ?? Object.keys(career.training.courses);
+  const { training } = career;
+  const trainingGroups = career.formationSupplement.map(({ issuer, validation, courses }) => {
+    const selected = courses
+      .filter(({ profiles }) => !profile || profiles.includes(profile.id))
+      .map(({ title }) => title);
+
+    if (issuer !== training.issuer) return { issuer, validation, courses: selected };
+
+    const baseCourses = profile?.training ?? Object.keys(training.courses);
+    return {
+      issuer,
+      validation: training.credential,
+      logo: '/assets/career/alura.svg',
+      courses: [...baseCourses.map((id) => training.courses[id]), ...selected],
+    };
+  });
   const cases = profile?.cases ?? Object.keys(career.cases);
 
   return (
@@ -249,22 +259,24 @@ function CareerDetails({ profile }) {
       <section className="container career-hub__section" id="formacao" data-rj-reveal>
         <SectionHeading title="Formação acadêmica" align="stack" reveal={false} />
         <ul className="career-hub__education">
-          {career.education.map((entry) => {
-            const institution = Object.keys(educationBrands).find((name) => entry.includes(name));
-            return (
-              <li key={entry}>
-                {institution && (
-                  <img
-                    src={`/assets/career/${educationBrands[institution]}.png`}
-                    width="84"
-                    height="32"
-                    alt=""
-                  />
-                )}
-                <span>{entry}</span>
-              </li>
-            );
-          })}
+          {career.education.map(({ course, institution, brand, year }) => (
+            <li key={brand}>
+              <img src={`/assets/career/${brand}.png`} width="88" height="34" alt="" />
+              <div>
+                <h3>{course}</h3>
+                <p className="career-hub__education-institution">{institution}</p>
+                <p className="career-hub__education-date">
+                  {year ? (
+                    <>
+                      Conclusão em <time dateTime={String(year)}>{year}</time>
+                    </>
+                  ) : (
+                    'Ano de conclusão em conferência'
+                  )}
+                </p>
+              </div>
+            </li>
+          ))}
         </ul>
         <p className="career-hub__education-note">Diplomas disponíveis mediante solicitação.</p>
       </section>
@@ -275,17 +287,23 @@ function CareerDetails({ profile }) {
           align="stack"
           reveal={false}
         />
-        <p>
-          <img src="/assets/career/alura.svg" width="53" height="16" alt="" />{' '}
-          <a href={career.training.credential} target="_blank" rel="noopener noreferrer">
-            Validar certificado Alura
-          </a>
-        </p>
-        <ul>
-          {training.map((course) => (
-            <li key={course}>{career.training.courses[course]}</li>
-          ))}
-        </ul>
+        <div className="career-hub__training">
+          {trainingGroups
+            .filter(({ courses }) => courses.length > 0)
+            .map(({ issuer, validation, logo, courses }) => (
+              <div key={issuer} className="career-hub__training-group">
+                <h3>{logo ? <img src={logo} width="53" height="16" alt={issuer} /> : issuer}</h3>
+                <ul>
+                  {courses.map((course) => (
+                    <li key={course}>{course}</li>
+                  ))}
+                </ul>
+                <a href={validation} target="_blank" rel="noopener noreferrer">
+                  {logo ? 'Validar certificado Alura' : 'Portal de validação da Escola Virtual'}
+                </a>
+              </div>
+            ))}
+        </div>
       </section>
 
       <section className="career-hub__contact" id="contato-carreira">
