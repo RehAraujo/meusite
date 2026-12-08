@@ -21,6 +21,11 @@ const skillBrands = {
   'Git, GitHub Actions e Cloudflare': 'github',
 };
 
+const educationBrands = {
+  'Universidade Católica de Brasília': 'ucb',
+  'Centro Universitário UDF': 'udf',
+};
+
 function CareerBrand({ name }) {
   return (
     <img
@@ -243,11 +248,25 @@ function CareerDetails({ profile }) {
 
       <section className="container career-hub__section" id="formacao" data-rj-reveal>
         <SectionHeading title="Formação acadêmica" align="stack" reveal={false} />
-        <ul>
-          {career.education.map((entry) => (
-            <li key={entry}>{entry}</li>
-          ))}
+        <ul className="career-hub__education">
+          {career.education.map((entry) => {
+            const institution = Object.keys(educationBrands).find((name) => entry.includes(name));
+            return (
+              <li key={entry}>
+                {institution && (
+                  <img
+                    src={`/assets/career/${educationBrands[institution]}.png`}
+                    width="84"
+                    height="32"
+                    alt=""
+                  />
+                )}
+                <span>{entry}</span>
+              </li>
+            );
+          })}
         </ul>
+        <p className="career-hub__education-note">Diplomas disponíveis mediante solicitação.</p>
       </section>
 
       <section className="container career-hub__section" id="formacao-complementar" data-rj-reveal>
