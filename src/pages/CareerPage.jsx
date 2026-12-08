@@ -137,7 +137,6 @@ export default function CareerPage({ profile }) {
                 end
               >
                 {title}
-                <span aria-hidden="true">↗</span>
               </NavLink>
             </li>
           ))}
@@ -164,7 +163,11 @@ function CareerDetails({ profile }) {
 
   return (
     <div ref={details} className="career-hub__details">
-      <section className="container career-hub__section" aria-label="Competências" data-rj-reveal>
+      <section
+        className="container career-hub__section career-hub__competencies"
+        aria-label="Competências"
+        data-rj-reveal
+      >
         <SectionHeading title="Competências" align="stack" reveal={false} />
         <h3>Aplicação prática</h3>
         <ul className="career-hub__skills">
