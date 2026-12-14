@@ -78,7 +78,7 @@
       "id": "requisitos",
       "title": "Requisitos e Negócios",
       "summary": "Levanto necessidades, delimito escopo e organizo informações e processos para orientar decisões e implementação.",
-      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Mapeamento de processos", "CRM", "Análise de negócios", "Planejamento e diagnóstico de necessidades"],
+      "skills": ["Levantamento de requisitos", "Definição de escopo", "Documentação funcional", "Jira", "Mapeamento de processos", "CRM", "Análise de negócios", "Planejamento e diagnóstico de necessidades"],
       "experience": {
         "independente": ["escopo", "sistemas"],
         "potencia": ["crm", "documentos"],
@@ -86,7 +86,7 @@
       },
       "cases": ["potencia-solar", "ted-tec"],
       "knowledge": {
-        "fundamentals": ["Requisitos funcionais e não funcionais", "Regras de negócio e BRD", "Histórias de usuário, casos de uso e critérios de aceitação", "Scrum e Kanban"]
+        "fundamentals": ["Requisitos funcionais e não funcionais", "Regras de negócio e BRD", "Histórias de usuário, casos de uso e critérios de aceitação", "Testes de aceitação e validação", "Scrum e Kanban"]
       },
       "training": ["logic"]
     },
@@ -94,7 +94,7 @@
       "id": "sistemas",
       "title": "Sistemas e Tecnologia",
       "summary": "Estruturo sistemas de gestão e implemento soluções web, da organização das informações à entrega.",
-      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress", "Integrações web", "Git, GitHub Actions e Cloudflare", "Modelagem de informações no Notion"],
+      "skills": ["Sistemas de gestão no Notion", "Desenvolvimento web", "React e JavaScript", "HTML e CSS", "WordPress", "APIs e integrações", "Git, GitHub Actions e Cloudflare", "Modelagem de informações no Notion"],
       "experience": {
         "independente": ["sistemas", "escopo"],
         "potencia": ["crm", "documentos"],
@@ -120,7 +120,7 @@
       "cases": ["ted-tec", "potencia-solar", "site-join"],
       "knowledge": {
         "academic": ["Metodologia de projeto em Design"],
-        "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Histórias de usuário e critérios de aceitação"]
+        "fundamentals": ["Scrum, Kanban e metodologias ágeis", "Design Thinking", "Histórias de usuário e critérios de aceitação"]
       },
       "training": ["framer", "logic"]
     },
@@ -137,7 +137,7 @@
       "cases": ["ted-tec", "site-join"],
       "knowledge": {
         "academic": ["Design tipográfico e editorial", "Projeto gráfico de identidade visual", "Motion design e computação gráfica"],
-        "fundamentals": ["Prototipação e hierarquia visual", "Ferramentas Adobe e Canva"]
+        "fundamentals": ["Design Thinking", "Prototipação e hierarquia visual", "Ferramentas Adobe e Canva"]
       },
       "training": ["framer", "html", "wordpress"]
     },
@@ -162,7 +162,7 @@
       "id": "gestao",
       "title": "Gestão e Processos",
       "summary": "Organizo demandas, informações e fluxos de trabalho para conectar áreas e facilitar o acompanhamento das entregas.",
-      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion", "Planejamento e acompanhamento de entregas", "Priorização de demandas", "Documentação de fluxos e dashboards"],
+      "skills": ["Mapeamento de processos", "Organização de demandas", "Documentação", "CRM", "Sistemas de gestão no Notion", "Planejamento e acompanhamento de entregas", "Priorização de demandas", "Gestão de conflitos", "Documentação de fluxos e dashboards"],
       "experience": {
         "potencia": ["crm", "documentos"],
         "independente": ["escopo", "sistemas"],
